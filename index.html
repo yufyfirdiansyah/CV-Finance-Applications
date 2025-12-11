@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae - Yufi Firdiansyah</title>
+    <style>
+        :root {
+            /* Adjusted to a Deep Crimson Red */
+            --economist-red: #C00000; 
+            --economist-black: #0D0D0D;
+            --economist-grey: #D6D6D6;
+            --bg-color: #FDFDFD;
+            --text-color: #1F1F1F;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Red Brand Bar */
+        .brand-header {
+            background-color: var(--economist-red);
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            font-family: "Arial Narrow", Arial, sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header Section */
+        header {
+            border-bottom: 4px solid var(--economist-black);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+
+        .subtitle {
+            font-family: "Arial", sans-serif;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--economist-red);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .website-highlight {
+            font-family: "Arial", sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .website-highlight a {
+            color: var(--economist-black);
+            text-decoration: none;
+            border-bottom: 3px solid #D6D6D6;
+            transition: color 0.2s;
+        }
+
+        .website-highlight a:hover {
+            color: var(--economist-red);
+            border-bottom-color: var(--economist-red);
+        }
+
+        .contact-info {
+            font-family: "Arial", sans-serif;
+            font-size: 0.85rem;
+            color: #555;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .contact-info a {
+            color: var(--economist-black);
+            text-decoration: none;
+            border-bottom: 1px solid #ccc;
+        }
+
+        /* Summary Styling within Grid */
+        .summary-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-style: italic;
+            color: #333;
+        }
+
+        /* Main Grid Layout */
+        .section {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+            border-top: 1px solid var(--economist-grey);
+            padding-top: 20px;
+        }
+
+        .section-title {
+            font-family: "Arial", sans-serif;
+            font-weight: 900;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--economist-red);
+            letter-spacing: 0.5px;
+        }
+
+        .job-block {
+            margin-bottom: 25px;
+        }
+
+        .job-title {
+            font-weight: 900;
+            font-size: 1.2rem;
+            margin: 0 0 5px 0;
+            color: var(--economist-black);
+        }
+
+        .company-name {
+            font-family: "Arial", sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .job-meta {
+            font-family: "Arial", sans-serif;
+            font-size: 0.8rem;
+            color: #777;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        /* Link Styling for Body Content */
+        .content-link {
+            color: var(--economist-red);
+            text-decoration: none;
+            border-bottom: 1px solid #eee;
+            transition: all 0.2s;
+        }
+        .content-link:hover {
+            background-color: #fff5f5;
+            border-bottom-color: var(--economist-red);
+        }
+
+        /* Education & Skills Styling */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background-color: #f0f0f0;
+            padding: 4px 8px;
+            font-family: "Arial", sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 2px;
+            border: 1px solid #ddd;
+            margin-right: 5px; 
+        }
+
+        .education-block {
+            margin-bottom: 20px;
+        }
+
+        .degree {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .university {
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .summary-text {
+                font-size: 1rem;
+            }
+        }
+        
+        @media print {
+            body { -webkit-print-color-adjust: exact; }
+            .brand-header { background-color: #C00000 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="brand-header">
+        The Curriculum Vitae
+    </div>
+
+    <div class="container">
+        
+        <header>
+            <div class="subtitle">AI Driven Strategist | Creative.Business.Data</div>
+            <h1>Yufi Firdiansyah S.Sos.,M.M</h1>
+            
+            <div class="website-highlight">
+                <a href="https://yufy.info" target="_blank">yufy.info</a>
+            </div>
+
+            <div class="contact-info">
+                <span>Depok, West Java, Indonesia</span>
+                <span>+62 817 0937 492</span>
+                <span><a href="mailto:yufyfirdiansyah@gmail.com">yufyfirdiansyah@gmail.com</a></span>
+                <span>Linkedin Profile: <a href="https://www.linkedin.com/in/yufi-firdiansyah-20437245" target="_blank">https://www.linkedin.com/in/yufi-firdiansyah-20437245</a></span>
+            </div>
+        </header>
+
+        <div class="section">
+            <div class="section-title">Executive Profile</div>
+            <div class="summary-text">
+                A multidisciplinary strategist and starter analyst merging two decades of creative leadership with rigorous financial acumen. Bridges the gap between creative execution and ideation with business and financial strategy and analysis through AI Driven Data Science & Analytic Methodology. Uniquely qualified with a <strong>Magister Management (Finance)</strong> and the <strong>CFA Institute Investment Foundations</strong> certificate. Previous holder of <strong>WPPE-P (Wakil Perantara Pedagang Efek Pemasaran) & RSA (Analis Efek Madya) License</strong>, with <strong>Full Stack Data Science certificate from Algorit.ma (Python & R)</strong>.
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Professional History</div>
+            <div>
+                <div class="job-block">
+                    <h3 class="job-title">Business Director</h3>
+                    <span class="company-name">PT KIBAR PRODUK NUSANTARA | Surabaya & Remote</span>
+                    <span class="job-meta">September 2021 – October 2025</span>
+                    <ul>
+                        <li><strong>Strategic Advisory:</strong> Supervised and advised the Managing Director on critical business actions across key units including <em>KEE</em> (Brand Activation & Events) and <em>Kantara</em> (Digital Signage Software for enterprise clients like BCA & IDX).</li>
+                        <li><strong>Commercial Strategy:</strong> Managed B2B communications and led client acquisition strategies targeting prospects in Surabaya, Jakarta, and East Java.</li>
+                        <li><strong>Financial Intelligence:</strong> Analyzed and utilized financial data to provide actionable strategic advice to the Board of Directors via the Managing Director.</li>
+                        <li><strong>Corporate Presentations:</strong> Engineered high-stakes pitch decks and investment presentations for the Managing Director to secure new business partnerships.</li>
+                        <li><strong>Product Management:</strong> Bridged the gap between business goals and technical execution by advising the IT Team on business roadmaps and product feature prioritization.</li>
+                    </ul>
+                </div>
+
+                <div class="job-block">
+                    <h3 class="job-title">Corporate Brand Communication Lead</h3>
+                    <span class="company-name">FUTUREADY.COM (Aegon Group) | Indonesia</span>
+                    <span class="job-meta">October 2018 – September 2020</span>
+                    <ul>
+                        <li>Led the corporate rebranding and communication strategy for Indonesia’s pioneering online insurance broker.</li>
+                        <li>Synthesized financial compliance requirements with creative messaging to increase market penetration among digital-native consumers.</li>
+                        <li>Developed data-driven communication frameworks to enhance customer trust and acquisition funnels.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Leadership Experience</div>
+            <div>
+                <div class="job-block">
+                    <h3 class="job-title">Creative Director & Head of Production</h3>
+                    <span class="company-name">OPENMIND | Yangon, Myanmar</span>
+                    <span class="job-meta">August 2017 – August 2018</span>
+                    <ul>
+                        <li>Expats assignment: Directed creative strategy and production operations in an emerging Southeast Asian market.</li>
+                        <li>Managed end-to-end production for high-value TV commercials and integrated campaigns, adapting global standards to local cultural nuances.</li>
+                    </ul>
+                </div>
+
+                <div class="job-block">
+                    <h3 class="job-title">Creative Director</h3>
+                    <span class="company-name">AVICOM INDONESIA & LOGIN COMMUNICATION</span>
+                    <span class="job-meta">2007 – 2016 (Cumulative)</span>
+                    <ul>
+                        <li>Served as Creative Director for multiple agencies (Avicom, Login, Intermedia), overseeing hundreds of TVCs and print campaigns.</li>
+                        <li>Managed client portfolios across diverse sectors, ensuring brand consistency and creative excellence.</li>
+                        <li>Mentored creative teams, fostering a culture of innovation and high-performance delivery.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Strategic Advisory</div>
+            <div>
+                <div class="job-block">
+                    <h3 class="job-title">Principal Consultant</h3>
+                    <span class="company-name">YUFY.INFO | Independent Practice</span>
+                    <span class="job-meta">October 2025 – Present</span>
+                    <ul>
+                        <li><strong>Creative Supervision:</strong> Advising and supervising creative ideation and execution for brand agencies, delivering high-value assets including TV commercials, corporate profiles, web content, and digital broadcasting (webinars & online talk-shows).</li>
+                        <li><strong>Pitch Deck Engineering:</strong> Specializing in the synthesis of visual storytelling with robust financial modeling to secure fundraising and streamline stakeholder reporting.</li>
+                        <li><strong>AI-Assisted Business Intelligence:</strong> Providing comprehensive AI advisory to optimize business aspects ranging from creative imagery and copywriting to data-driven business intelligence and forecasting.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- New Portfolio Section -->
+        <div class="section">
+            <div class="section-title">Selected Projects & Publications</div>
+            <div>
+                <!-- Website -->
+                <div class="job-block">
+                    <h3 class="job-title"><a href="https://yufy.info" target="_blank" style="color: inherit; text-decoration: none;">Personal Portfolio: yufy.info</a></h3>
+                    <span class="job-meta">Designed with Canva</span>
+                    <div style="margin-bottom: 15px; font-size: 0.95rem; color: #333;">
+                        A comprehensive online showcase of executive competencies and strategic experience. The portfolio spans from commercial advertising (TVCs & Print) to AI-assisted financial writing and data analytics.
+                    </div>
+                </div>
+
+                <!-- Financial Dashboards -->
+                <div class="job-block">
+                    <h3 class="job-title">Financial Engineering & Dashboards</h3>
+                    <span class="job-meta">Interactive Tools & Analytics</span>
+                    <ul>
+                        <li><a href="https://www.notion.so/Collection-of-Interactive-Dashboard-2b0f5de95dae8025ad8fdb3a4528d5c0" target="_blank" class="content-link"><strong>Interactive Dashboard Suite:</strong></a> Collection covering HR Analytics, Sales Reporting, and Currency Analysis.</li>
+                        <li><a href="https://accurate-fin.vercel.app/" target="_blank" class="content-link"><strong>Financial Report Automation:</strong></a> CSV/Excel integration dashboard for streamlined financial reporting.</li>
+                        <li><a href="https://reactapp-hrpage-yufy-01.vercel.app/" target="_blank" class="content-link"><strong>HR Analytics Platform:</strong></a> Dedicated reporting system for human resource metrics.</li>
+                        <li><a href="https://fxweeklyreportver1.vercel.app/" target="_blank" class="content-link"><strong>Currency Analysis Module:</strong></a> Automated weekly forex reporting tool.</li>
+                        <li><a href="https://stock-portfolio-1.vercel.app/" target="_blank" class="content-link"><strong>Portfolio Optimizer:</strong></a> Template for stock portfolio balancing and optimization.</li>
+                        <li><a href="https://macro-economy.vercel.app/" target="_blank" class="content-link"><strong>Macro-Economic Dashboard:</strong></a> Real-time currency strength and economic indicator tracking.</li>
+                    </ul>
+                </div>
+
+                <!-- Writing -->
+                <div class="job-block">
+                    <h3 class="job-title">Published Research & Articles</h3>
+                    <span class="job-meta">Insider Finance & Medium (Note: Wire links may require VPN)</span>
+                    <ul>
+                        <li><a href="https://mgx-ihhno4q6sha.mgx.world/" target="_blank" class="content-link"><strong>CMS Blog Architecture:</strong></a> Custom-built React-style CMS showcasing articles and vibe coding projects.</li>
+                        <li><a href="https://medium.com/@yufyfirdiansyah/data-cleaning-and-visualization-of-historical-data-from-investing-com-using-r-and-python-ec630839b522" target="_blank" class="content-link"><strong>Data Science in Finance:</strong></a> Data cleaning and visualization of historical market data using R and Python.</li>
+                        <li><a href="https://wire.insiderfinance.io/astrology-waves-and-grids-the-unexpected-forces-driving-market-trends-3498188e92df" target="_blank" class="content-link"><strong>Market Trends Analysis:</strong></a> "Astrology, Waves, and Grids: The Unexpected Forces Driving Markets."</li>
+                        <li><a href="https://medium.com/@yufyfirdiansyah/how-digital-marketplaces-and-tokenized-money-could-revolutionize-cross-border-payments-16061468c06b" target="_blank" class="content-link"><strong>FinTech Innovation:</strong></a> Revolutionizing cross-border payments via digital marketplaces and tokenized money.</li>
+                        <li><a href="https://wire.insiderfinance.io/eur-usd-forecast-impact-of-trump-vs-kamala-harris-win-and-upcoming-fomc-rate-cut-b5e7c5c45fe8" target="_blank" class="content-link"><strong>Forex Forecasting:</strong></a> EUR/USD analysis considering geopolitical events (US Elections) and FOMC policies.</li>
+                        <li><a href="https://medium.com/@yufyfirdiansyah/screen-indonesian-stocks-idx-like-a-pro-for-free-using-colab-a-step-by-step-guide-c78ed277cdc6" target="_blank" class="content-link"><strong>Algorithmic Trading:</strong></a> Step-by-step guide to screening Indonesian Stocks (IDX) using Google Colab.</li>
+                        <li><a href="https://wire.insiderfinance.io/bridging-physics-and-finance-using-physical-concepts-to-analyze-stock-price-movements-b01ab212cb76" target="_blank" class="content-link"><strong>Interdisciplinary Analysis:</strong></a> Bridging Physics and Finance to analyze stock price movements.</li>
+                        <li><a href="https://wire.insiderfinance.io/idx-update-discover-the-undervalued-gems-ready-for-potential-surge-84dd1fa67874" target="_blank" class="content-link"><strong>Equity Research:</strong></a> IDX Update – Discovering undervalued stocks ready for potential surge.</li>
+                        <li><a href="https://wire.insiderfinance.io/the-psychological-and-feng-shui-aspects-of-color-in-trading-rooms-5c940cd2be51" target="_blank" class="content-link"><strong>Trading Psychology:</strong></a> The impact of color and Feng Shui in trading environments.</li>
+                        <li><a href="https://wire.insiderfinance.io/an-idea-of-ai-driven-approach-to-enhancing-fan-engagement-through-player-valuation-derivatives-95d8f6de7174" target="_blank" class="content-link"><strong>Sports Finance:</strong></a> AI-driven approaches to fan engagement via player valuation derivatives.</li>
+                        <li><a href="https://wire.insiderfinance.io/investing-like-a-bridgerton-insights-from-ai-powered-character-analysis-e561a1b44d4a" target="_blank" class="content-link"><strong>Behavioral Economics:</strong></a> "Investing Like a Bridgerton" – Insights from AI-powered character analysis.</li>
+                        <li><a href="https://wire.insiderfinance.io/the-lighter-side-of-finance-how-tv-shows-make-us-laugh-about-investing-5bc455911085" target="_blank" class="content-link"><strong>Pop Culture & Finance:</strong></a> The lighter side of finance and how TV shows influence investing perception.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Education & Credentials</div>
+            <div>
+                <div class="education-block">
+                    <div class="degree">Magister Management (M.M.), Finance</div>
+                    <div class="university">Universitas Nasional (UNAS) | 2020</div>
+                    <div style="font-size: 0.9rem; color: #555; margin-top: 4px;">Concentration: Financial Strategy & Corporate Finance.</div>
+                </div>
+
+                <div class="education-block">
+                    <div class="degree">Full Stack Data Science (Python & R)</div>
+                    <div class="university">Algorit.ma | Data Science School</div>
+                    <div style="font-size: 0.9rem; color: #555; margin-top: 4px;">Focus: Machine Learning, Data Visualization, Causal Inference.</div>
+                </div>
+
+                <div class="education-block">
+                    <div class="degree">Bachelor’s Degree, Communication</div>
+                    <div class="university">Universitas Airlangga</div>
+                </div>
+
+                <div class="education-block">
+                    <div class="degree">Associate’s Degree, Accounting</div>
+                    <div class="university">Universitas Airlangga</div>
+                    <div style="font-size: 0.9rem; color: #555; margin-top: 4px;">Faculty of Economics & Business</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Core Competencies</div>
+            <div>
+                <div style="margin-bottom: 15px;">
+                    <span class="company-name">Financial & Analytical</span>
+                    <div class="tag-cloud">
+                        <span class="tag">CFA Investment Foundations</span>
+                        <span class="tag">WPPE-P Historical License</span>
+                        <span class="tag">RSA Historical License</span>
+                        <span class="tag">Full Stack Data Science | R & Python</span>
+                        <span class="tag">Macro Economy & Fundamental Analysis</span>
+                        <span class="tag">Top Down Analysis for Financial Instruments</span>
+                        <span class="tag">Technical Analysis for Trading Financial Instruments & Securities</span>
+                        <span class="tag">Accounting Fundamentals & Practice</span>
+                        <span class="tag">Copywriting</span>
+                        <span class="tag">Generative AI for Creative & Data</span>
+                        <span class="tag">AI Assisted Dashboard Development, Forecast & Predictive Analysis in Single HTML Format</span>
+                        <span class="tag">AI Assisted for Excel, Sheets, Python, R & React JS for Financial Analyst Tasks</span>
+                        <span class="tag">Graphic Design Essentials with Canva</span>
+                        <span class="tag">MS. Office</span>
+                        <span class="tag">Presentation Deck</span>
+                        <span class="tag">Data Storytelling</span>
+                        <span class="tag">Trading View hobbyist</span>
+                        <span class="tag">MT4/MT5 for Currency & Forex Analysis</span>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="company-name">Strategic</span>
+                    <div class="tag-cloud">
+                        <span class="tag">Business Development</span>
+                        <span class="tag">Creative Direction</span>
+                        <span class="tag">Brand Strategy</span>
+                        <span class="tag">Cross-Cultural Management</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
